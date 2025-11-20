@@ -5,6 +5,6 @@ export const manifests: Array<UmbExtensionManifest> = [
     name: `${PACKAGE_NAME} Preview Entrypoint`,
     alias: `${PACKAGE_ALIAS}.Entrypoint`,
     type: 'backofficeEntryPoint',
-    js: () => import('./entrypoint'),
+    js: () => import('./entrypoint.ts'),
   }
 ];

@@ -7,7 +7,7 @@ import {UMB_INVARIANT_CULTURE} from '@umbraco-cms/backoffice/variant';
 import {HEADLESS_PREVIEW_CONTEXT_TOKEN, WorkspaceContext} from '../contexts/workspace.context.ts';
 import {PreviewDevice} from '../../models/previewDevice.ts';
 import {UmbDocumentTypeDetailRepository} from '@umbraco-cms/backoffice/document-type';
-import {DocumentPreviewUrlInfoModel, DocumentService} from '../../api';
+import {DocumentPreviewUrlInfoModel, DocumentService} from '../../api/index.ts';
 import {UMB_SERVER_CONTEXT} from '@umbraco-cms/backoffice/server';
 import {HEADLESS_PREVIEW_EDIT_PROPERTY_MODAL_TOKEN} from './edit-property.modal.view.ts';
 import {UmbModalRouteRegistrationController} from '@umbraco-cms/backoffice/router';

@@ -5,13 +5,13 @@ using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Api.Management.OpenApi;
 using Umbraco.Cms.Api.Common.OpenApi;
-using Umbraco.Extensions;
 
 namespace Kjac.HeadlessPreview.Composers
 {
@@ -21,8 +21,8 @@ namespace Kjac.HeadlessPreview.Composers
         {
             builder.Services.AddSingleton<ISchemaIdHandler, HeadlessPreviewSchemaIdHandler>();
             builder.Services.AddSingleton<IOperationIdHandler, HeadlessPreviewOperationIdHandler>();
-            builder.Services.AddUnique<IDocumentPreviewService, NoopDocumentPreviewService>();
-            builder.Services.AddUnique<IDocumentTypePreviewService, ConfigurableDocumentTypePreviewService>();
+            builder.Services.TryAddSingleton<IDocumentPreviewService, NoopDocumentPreviewService>();
+            builder.Services.TryAddSingleton<IDocumentTypePreviewService, ConfigurableDocumentTypePreviewService>();
             builder.Services.ConfigureOptions<HeadlessPreviewSwaggerGenOptions>();
             builder.Services.Configure<HeadlessPreviewConfiguration>(
                 builder.Config.GetSection(nameof(HeadlessPreview))
